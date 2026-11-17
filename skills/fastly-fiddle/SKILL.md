@@ -51,13 +51,6 @@ Bundled scripts and examples use `FIDDLE_SKILL_DIR` instead.
 
 Common workflow: iterate locally with `falco test` for speed, then push edge cases to Fiddle when you need real Fastly behavior or a shareable link. See [falco-vs-fiddle.md](references/falco-vs-fiddle.md) for full trade-offs.
 
-## CLI shortcuts
-
-For subroutine-body files without `sub vcl_*` wrappers, use `fastly vcl check recv.vcl` to compile, `fastly vcl run recv.vcl --path /example` for one request, or `fastly vcl serve recv.vcl --watch` for a local proxy to remote execution.
-The public-upload rules above apply, including to `check`.
-Read the fastly-cli skill's VCL sandbox reference for flags and result handling.
-Keep the helper below for JSON specs, DSL assertions, multiple requests, or existing fiddle IDs.
-
 ## Workflow: deliverable first, then the cheapest check that answers your question
 
 Two rules keep you out of the slow path, which is what wastes time and gets
@@ -68,82 +61,44 @@ agents killed by a wall-clock limit:
    later publish stalls on a cold edge-sync. Don't build the spec only inside
    a `curl --data` argument and lose it when the call blocks.
 
-2. **Match the check to the question.** "Does this VCL compile / is the spec
-   shape accepted?" is answered by a _single_ `POST /fiddle` reading `valid` —
-   ~1-3s, no execution, no edge-sync wait (see gotcha #5). You only need the
-   full publish → execute → SSE round trip when you must observe _runtime_
-   assertion results (actual `clientFetch`/`originFetches`/`events` values),
-   and that pays the 10-120s edge-sync floor per publish. **Executing is the
-   exception, not the default** — reach for it deliberately, and always bound
-   your wait; never block indefinitely on the stream.
+2. **Match the check to the question.**
+   - Compile only, no execution or edge-sync wait (~1-3s): `fastly vcl check recv.vcl` for subroutine-body files without `sub vcl_*` wrappers, or the helper's `--lint-only` for a JSON spec.
+   - One request with runtime results: `fastly vcl run recv.vcl --path /example --json` waits out edge sync and retries. `fastly vcl serve recv.vcl --watch` proxies a local port to the VCL running on the edge.
+   - JSON spec, DSL assertions, several requests, an existing fiddle ID, or a shareable URL: the helper below. Executing a new or updated fiddle waits 10-120s for edge sync; always bound the wait.
 
-### Lint-only (the common case): compile check, no execution
+The public-upload rules above apply to all of these, including `check`.
+For CLI flags and result handling, read the fastly-cli skill's VCL sandbox reference.
+
+### Helper
 
 ```bash
 bash "$FIDDLE_SKILL_DIR/scripts/run-fiddle.sh" --lint-only fiddle.json
 # {fiddle_id, url, valid, lintStatus}. Exit 0 = compiles, 2 = lint error
 # (details on stderr). No /execute, no SSE, no edge-sync wait.
-```
 
-The raw equivalent is one call — POST and read `valid`:
-
-```bash
-UA='fiddle-skill-example/1.0'
-curl -sS --max-time 30 -X POST https://fiddle.fastly.dev/fiddle \
-  -H 'Content-Type: application/json' -H "User-Agent: $UA" \
-  --data @fiddle.json | jq '{valid, lintStatus}'   # valid==true ⇒ it compiles
-```
-
-### Full round trip (only when you need runtime results)
-
-When you genuinely need to see assertions pass/fail on the edge, the bundled
-helper handles publish → execute → SSE → completion-detection in one call,
-with a bounded `--max-wait` (default 180s per attempt) so it can't hang:
-
-```bash
 bash "$FIDDLE_SKILL_DIR/scripts/run-fiddle.sh" "$FIDDLE_SKILL_DIR/examples/robots.json"
 # Prints fiddle URL, then pass/fail JSON per assertion (including body_preview
 # and status by default). Exits non-zero on failure. Pass --no-bodies for
-# compact output.
+# compact output. Each attempt is bounded by --max-wait (default 180s).
 
 # Iterate against an already-published fiddle without paying edge-sync again:
 bash "$FIDDLE_SKILL_DIR/scripts/run-fiddle.sh" --id <fiddle-id>           # re-execute (warmest, ~2s)
 bash "$FIDDLE_SKILL_DIR/scripts/run-fiddle.sh" --id <fiddle-id> spec.json # PUT then execute
 ```
 
-The equivalent raw-curl flow, for reference or when the helper isn't available:
+### Raw API, without the helper
 
 ```bash
 UA='fiddle-skill-example/1.0'
-
-# 1. Create. Capture the ID and the validity flag.
-RESP=$(curl -sS -X POST https://fiddle.fastly.dev/fiddle \
-  -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  -H "User-Agent: $UA" \
-  --data '{
-    "origins": ["https://http-me.fastly.dev"],
-    "vcl": {
-      "init": "# Synthetic robots.txt response\n# via error restart pattern",
-      "recv": "if (req.url.path == \"/robots.txt\") {\n  error 601;\n}",
-      "error": "if (obj.status == 601) {\n  set obj.status = 200;\n  synthetic {\"User-agent: BadBot\"};\n  return(deliver);\n}"
-    },
-    "requests": [
-      { "path": "/robots.txt",
-        "headers": "X-Custom: value\nX-Other: second",
-        "tests": ["clientFetch.status is 200", "clientFetch.bodyPreview includes \"BadBot\""] }
-    ]
-  }')
+RESP=$(curl -sS --max-time 30 -X POST https://fiddle.fastly.dev/fiddle \
+  -H 'Content-Type: application/json' -H "User-Agent: $UA" --data @fiddle.json)
+echo "$RESP" | jq '{valid, lintStatus}'   # stop here if valid is false
 FID=$(echo "$RESP" | jq -r '.fiddle.id')
-echo "$RESP" | jq '{valid, lintStatus}'   # bail here if valid is false
 
-# 2. Execute. Subscribe to the SSE stream IMMEDIATELY — session IDs expire fast.
+# Open the stream right away: session IDs expire within seconds
 SID=$(curl -sS -X POST "https://fiddle.fastly.dev/fiddle/$FID/execute?cacheID=1" \
-        -H 'Accept: application/json' -H "User-Agent: $UA" | jq -r '.sessionID')
-
-# 3. Stream results. Emits repeated `event: waitingForSync` (~10-20s on first
-#    publish) then `event: updateResult` with full pass/fail data. ALWAYS cap
-#    the stream with --max-time so a slow/cold sync can't block you forever;
-#    on timeout, re-execute the same $FID (warm, ~2s) rather than re-publishing.
+  -H 'Accept: application/json' -H "User-Agent: $UA" | jq -r '.sessionID')
+# waitingForSync, then updateResult; if results are incomplete, re-execute $FID
 curl -sS -N --max-time 120 -H "User-Agent: $UA" "https://fiddle.fastly.dev/results/$SID/stream"
 ```
 
@@ -189,6 +144,8 @@ Fiddles are read by humans in a browser. These aren't surprises, but they make s
 - **Send `User-Agent: <tool>/<version>` on every API call.** Fiddle is unauthenticated shared infra; default `curl/x.y` or library UAs are bad citizenship. This is the API call's UA, not the simulated request's `headers`.
 
 ## Testing in CI
+
+Single-request checks need no harness: `fastly vcl run ... --json`, asserted with `jq -e`, one at a time.
 
 Reference implementation: [fastly/demo-fiddle-ci](https://github.com/fastly/demo-fiddle-ci) — a Node + Mocha harness. Clone it and write your `{spec, scenarios[]}`.
 
