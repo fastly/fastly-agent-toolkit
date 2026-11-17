@@ -51,6 +51,13 @@ Bundled scripts and examples use `FIDDLE_SKILL_DIR` instead.
 
 Common workflow: iterate locally with `falco test` for speed, then push edge cases to Fiddle when you need real Fastly behavior or a shareable link. See [falco-vs-fiddle.md](references/falco-vs-fiddle.md) for full trade-offs.
 
+## CLI shortcuts
+
+For subroutine-body files without `sub vcl_*` wrappers, use `fastly vcl check recv.vcl` to compile, `fastly vcl run recv.vcl --path /example` for one request, or `fastly vcl serve recv.vcl --watch` for a local proxy to remote execution.
+The public-upload rules above apply, including to `check`.
+Read the fastly-cli skill's VCL sandbox reference for flags and result handling.
+Keep the helper below for JSON specs, DSL assertions, multiple requests, or existing fiddle IDs.
+
 ## Workflow: deliverable first, then the cheapest check that answers your question
 
 Two rules keep you out of the slow path, which is what wastes time and gets
