@@ -61,14 +61,24 @@ agents killed by a wall-clock limit:
    later publish stalls on a cold edge-sync. Don't build the spec only inside
    a `curl --data` argument and lose it when the call blocks.
 
-2. **Match the check to the question.**
-   - Compile only, no execution or edge-sync wait (~1-3s): `fastly vcl check recv.vcl` for subroutine-body files without `sub vcl_*` wrappers, or the helper's `--lint-only` for a JSON spec.
-   - One request with runtime results: `fastly vcl run recv.vcl --path /example --json` waits out edge sync and retries. `fastly vcl serve recv.vcl --watch` proxies a local port to the VCL running on the edge.
-   - JSON spec, DSL assertions, several requests, an existing fiddle ID, or a shareable URL: the helper below. Executing a new or updated fiddle waits 10-120s for edge sync; always bound the wait.
+2. Choose by input and required result.
+   - Compile without a request or edge-sync wait.
+     fastly vcl check recv.vcl
+   - Replay one request from VCL bodies. Use for CI status or header checks. Skip spec creation.
+     fastly vcl run recv.vcl --path /example --json
+     Default origin is https://http-me.fastly.dev
+     Override with --origin URL
+   - Local proxy with remote execution and redeploy on edits.
+     fastly vcl serve recv.vcl --watch --addr 127.0.0.1:8787
+     Set --addr HOST:PORT. Default listener is 127.0.0.1:7676
+   - Use the helper when the task requires a Fiddle JSON spec, DSL assertions, multiple requests in one fiddle, an existing fiddle ID, or a shareable URL.
+     Copy supplied VCL bodies into matching vcl slots unless asked to edit them. Use --lint-only for compile-only specs.
+     Bound execution wait after creating or updating a fiddle.
 
-The public-upload rules above apply to all of these, including `check`.
+Pass subroutine bodies without sub vcl_* wrappers.
+Get public-upload authorization before running any route, including check.
 `fastly vcl run` can execute the request more than once when retrying incomplete results; use idempotent requests and avoid irreversible side effects.
-For CLI flags and result handling, read the fastly-cli skill's VCL sandbox reference.
+See fastly-cli references/vcl.md for more flags and result fields.
 
 ### Helper
 
@@ -146,7 +156,12 @@ Fiddles are read by humans in a browser. These aren't surprises, but they make s
 
 ## Testing in CI
 
-Single-request checks need no harness: `fastly vcl run ... --json`, asserted with `jq -e`, one at a time.
+CLI exit 0 can include HTTP errors. Assert status. Run checks sequentially in the shared sandbox.
+
+```bash
+fastly vcl run recv.vcl --path /example --json > result.json &&
+  jq -e '.response.status == 200' result.json
+```
 
 Reference implementation: [fastly/demo-fiddle-ci](https://github.com/fastly/demo-fiddle-ci) — a Node + Mocha harness. Clone it and write your `{spec, scenarios[]}`.
 
