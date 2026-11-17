@@ -67,6 +67,7 @@ agents killed by a wall-clock limit:
    - JSON spec, DSL assertions, several requests, an existing fiddle ID, or a shareable URL: the helper below. Executing a new or updated fiddle waits 10-120s for edge sync; always bound the wait.
 
 The public-upload rules above apply to all of these, including `check`.
+`fastly vcl run` can execute the request more than once when retrying incomplete results; use idempotent requests and avoid irreversible side effects.
 For CLI flags and result handling, read the fastly-cli skill's VCL sandbox reference.
 
 ### Helper

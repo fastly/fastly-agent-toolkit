@@ -15,9 +15,9 @@ printf '%s\n' 'set req.http.X-Test = "cli";' > recv.vcl
 # Compile without executing; nonzero exit on compile failure
 fastly vcl check recv.vcl --json
 
-# HTTP 4xx/5xx does not fail run; assert the expected response
-fastly vcl run recv.vcl --path /example --json > result.json &&
-  jq -e '.response.status == 200' result.json
+# Start with a cold cache; HTTP 4xx/5xx does not fail run
+fastly vcl run recv.vcl --path /example --fresh-cache --json > result.json &&
+  jq -e '.response.status == 200 and .response.body_complete == true' result.json
 
 # Local listener, remote VCL execution; redeploy on edits
 fastly vcl serve recv.vcl --watch
@@ -28,6 +28,7 @@ curl -sS http://127.0.0.1:7676/example
 - `--origin URL`: default `https://http-me.fastly.dev`; repeat for up to five backends, `F_origin_0` through `F_origin_4`, first is default.
   Origins must be reachable from Fastly; localhost does not reach your machine.
 - `run` reuses one cache across invocations, so a repeat can HIT; `--fresh-cache` switches to a new empty cache.
+- `run` retries can repeat requests and their effects; use idempotent requests.
 - `check` and `run` share one sandbox recorded next to the CLI config; run them sequentially, since parallel calls overwrite each other's VCL.
 - `run`/`serve --timeout`: default `2m`; increase for slow edge sync.
 - `check --json`: `{valid, diagnostics}`, one-based diagnostic lines.

@@ -33,7 +33,7 @@ fastly kv-store describe --store-id STORE_ID
 fastly kv-store delete --store-id STORE_ID
 
 # Delete all entries in a store (keeps the store itself)
-fastly kv-store-entry delete --store-id STORE_ID --all --concurrency=100 --max-errors=100
+fastly kv-store-entry delete --store-id STORE_ID --all
 ```
 
 ### Entry Management

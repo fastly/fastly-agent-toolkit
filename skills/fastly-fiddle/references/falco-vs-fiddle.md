@@ -27,7 +27,9 @@ Ordered pipeline; each stage must pass (green) before the next runs:
 1. falco lint — trigger: on edit. Speed: <1s, local.
 2. falco test — trigger: lint passes. Speed: <1s per test, watch mode.
 3. Fiddle CI run — trigger: falco tests green. Speed: 10-60s, real edge, pre-merge gate.
-4. After Fiddle CI is green, upload with `fastly service vcl custom create` or `update`, then run `fastly service version validate` and `stage`.
+4. After Fiddle CI is green, upload to the intended service with `fastly service vcl custom create` or `update`, then run `fastly service version validate`.
+   `fastly service version stage` stages that service's version in its staging environment; it does not deploy to a separate staging service.
+   If using a separate staging service, target that service explicitly.
 
 The Fiddle run is a gate, not an inner loop. Keep its test suite focused on assertions that only Fiddle can verify — don't duplicate every falco unit test in Fiddle form.
 

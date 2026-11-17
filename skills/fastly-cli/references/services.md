@@ -215,6 +215,14 @@ Domains control which hostnames route to your service.
 Warning: `fastly domain update` sends `service_id` and `description` as null when omitted; a null service ID detaches the domain.
 Pass the existing `--service-id` and `--description` on every update.
 `--routing-config-id ID` attaches a routing configuration; `--routing-config-id nil` removes it.
+
+```bash
+fastly domain update \
+  --domain-id DOMAIN_ID \
+  --service-id SERVICE_ID \
+  --description "Existing description" \
+  --routing-config-id ROUTING_CONFIG_ID
+```
 Investigate 403 as an access error, not a reason to switch command families.
 
 ### Test Domains
