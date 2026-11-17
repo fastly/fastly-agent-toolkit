@@ -7,6 +7,7 @@ Configure real-time log streaming from Fastly edge to various destinations.
 | Provider             | Command                                   |
 | -------------------- | ----------------------------------------- |
 | Amazon S3            | `fastly service logging s3`               |
+| Object Storage (FOS) | `fastly service logging fos`              |
 | Google Cloud Storage | `fastly service logging gcs`              |
 | Google BigQuery      | `fastly service logging bigquery`         |
 | Google Pub/Sub       | `fastly service logging googlepubsub`     |
