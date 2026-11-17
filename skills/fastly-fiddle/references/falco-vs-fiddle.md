@@ -54,4 +54,4 @@ fastly vcl check recv.vcl --json
 ```
 
 Read the fastly-cli VCL sandbox reference for CLI caveats.
-For JSON specs, use the helper's `--lint-only` or [api.md](api.md#lint-only-workflow); for offline linting, use Falco.
+For JSON specs, use the helper's `--lint-only` or the `api.md` reference ("Lint-only workflow"); for offline linting, use Falco.
