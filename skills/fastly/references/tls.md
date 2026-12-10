@@ -1,6 +1,6 @@
 # Fastly TLS Configuration
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Content-Type: `application/vnd.api+json` | Docs: https://www.fastly.com/documentation/reference/api/tls
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Content-Type: `application/vnd.api+json` | Docs: https://www.fastly.com/documentation/reference/api/tls/
 
 Three approaches: **Platform TLS** (managed certs via Certainly/Let's Encrypt/GlobalSign), **Custom TLS** (upload your own certs), **Bulk/Platform TLS Certificates** (upload certs at scale with auto-activation).
 
@@ -186,17 +186,17 @@ Generates a CSR with specified SANs. Key types: `RSA2048`, `ECDSA256`. Optionall
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                  | URL                                                                                                                      |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| TLS product overview and prerequisites  | `https://docs.fastly.com/products/tls-service-options`                                                                   |
-| TLS subscriptions API reference         | `https://www.fastly.com/documentation/reference/api/tls/subs`                                                            |
-| Custom certificates API reference       | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/certificates`                                       |
-| TLS activations API reference           | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/activations`                                        |
-| Private keys API reference              | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/private-keys`                                       |
-| Bulk certificates API reference         | `https://www.fastly.com/documentation/reference/api/tls/platform`                                                        |
-| Mutual TLS authentication API reference | `https://www.fastly.com/documentation/reference/api/tls/mutual-tls/authentication`                                       |
-| TLS security guides overview            | `https://www.fastly.com/documentation/guides/security/tls`                                                               |
-| TLS prerequisites and limitations       | `https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/tls-prerequisites-and-limitations` |
-| TLS dashboard overview                  | `https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/about-the-tls-dashboard`           |
+| Source                                  | URL                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| TLS product overview and prerequisites  | `https://docs.fastly.com/products/tls-service-options`                                                                    |
+| TLS subscriptions API reference         | `https://www.fastly.com/documentation/reference/api/tls/subs/`                                                            |
+| Custom certificates API reference       | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/certificates/`                                       |
+| TLS activations API reference           | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/activations/`                                        |
+| Private keys API reference              | `https://www.fastly.com/documentation/reference/api/tls/custom-certs/private-keys/`                                       |
+| Bulk certificates API reference         | `https://www.fastly.com/documentation/reference/api/tls/platform/`                                                        |
+| Mutual TLS authentication API reference | `https://www.fastly.com/documentation/reference/api/tls/mutual-tls/authentication/`                                       |
+| TLS security guides overview            | `https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/`                                   |
+| TLS prerequisites and limitations       | `https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/tls-prerequisites-and-limitations/` |
+| TLS dashboard overview                  | `https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/about-the-tls-dashboard/`           |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

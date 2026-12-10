@@ -1,6 +1,6 @@
 # Fastly Next-Gen WAF (NGWAF)
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/ngwaf
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/ngwaf/
 
 ## Key Concepts
 
@@ -172,15 +172,15 @@ The `q` parameter accepts a search query syntax (e.g., `"/a/path sqli from:-7h"`
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                         | URL                                                                                                |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| NGWAF product overview, prerequisites, billing | `https://docs.fastly.com/products/ngwaf`                                                           |
-| Setup guides, configuration, deployment modes  | `https://www.fastly.com/documentation/guides/next-gen-waf`                                         |
-| API reference, endpoint schemas, examples      | `https://www.fastly.com/documentation/reference/api/ngwaf`                                         |
-| Edge WAF deployment setup                      | `https://www.fastly.com/documentation/guides/next-gen-waf/setup-and-configuration/edge-deployment` |
-| Cloud WAF deployment setup                     | `https://www.fastly.com/documentation/guides/next-gen-waf/setup-and-configuration/cloud-waf`       |
-| Rule types, conditions, actions                | `https://www.fastly.com/documentation/guides/next-gen-waf/rules`                                   |
-| Signal monitoring and custom signals           | `https://www.fastly.com/documentation/guides/next-gen-waf/monitoring`                              |
-| Attack signals overview                        | `https://www.fastly.com/documentation/guides/next-gen-waf/signals`                                 |
+| Source                                         | URL                                                                                          |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| NGWAF product overview, prerequisites, billing | `https://docs.fastly.com/products/fastly-next-gen-waf`                                       |
+| Setup guides, configuration, deployment modes  | `https://www.fastly.com/documentation/guides/next-gen-waf/`                                  |
+| API reference, endpoint schemas, examples      | `https://www.fastly.com/documentation/reference/api/ngwaf/`                                  |
+| Edge WAF deployment setup                      | `https://www.fastly.com/documentation/guides/next-gen-waf/deployment-types/edge-deployment/` |
+| Cloud WAF deployment setup                     | `https://www.fastly.com/documentation/guides/next-gen-waf/deployment-types/cloud-waf/`       |
+| Rule types, conditions, actions                | `https://www.fastly.com/documentation/guides/next-gen-waf/rules/`                            |
+| Signal monitoring and custom signals           | `https://www.fastly.com/documentation/guides/next-gen-waf/monitoring/`                       |
+| Attack signals overview                        | `https://www.fastly.com/documentation/guides/next-gen-waf/signals/`                          |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

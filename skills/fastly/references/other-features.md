@@ -1,6 +1,6 @@
 # Fastly Other Features
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/
 
 ## Fanout / Real-Time Publishing
 
@@ -139,14 +139,14 @@ Star or unstar services for quick access. Uses JSON:API format with user and ser
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                           | URL                                                                                          |
-| -------------------------------- | -------------------------------------------------------------------------------------------- |
-| Fanout concept                   | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/fanout`            |
-| WebSocket tunneling concept      | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/websockets-tunnel` |
-| Image Optimizer product          | `https://docs.fastly.com/products/image-optimizer`                                           |
-| Public IP list API               | `https://www.fastly.com/documentation/reference/api/utils/public-ip-list`                    |
-| POP locations and network map    | `https://www.fastly.com/documentation/guides/concepts/pop`                                   |
-| Geolocation and device detection | `https://www.fastly.com/documentation/guides/concepts/geolocation`                           |
-| Streaming miss concept           | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/streaming-miss`    |
+| Source                           | URL                                                                                                      |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Fanout concept                   | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/fanout/`                       |
+| WebSocket tunneling concept      | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/websockets-tunnel/`            |
+| Image Optimizer product          | `https://docs.fastly.com/products/image-optimizer`                                                       |
+| Public IP list API               | `https://www.fastly.com/documentation/reference/api/utils/public-ip-list/`                               |
+| POP locations and network map    | `https://www.fastly.com/documentation/guides/getting-started/concepts/using-fastlys-global-pop-network/` |
+| Geolocation and device detection | `https://www.fastly.com/documentation/guides/concepts/geolocation/`                                      |
+| Streaming miss concept           | `https://www.fastly.com/documentation/guides/concepts/real-time-messaging/streaming-miss/`               |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

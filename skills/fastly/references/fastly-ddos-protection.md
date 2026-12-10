@@ -1,6 +1,6 @@
 # Fastly DDoS Protection
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/ddos-protection
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/ddos-protection/
 
 ## Enablement
 
@@ -75,11 +75,11 @@ Rule actions: `default` (follow service mode), `block`, `log`, `off`
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                               | URL                                                                                                       |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Prerequisites, limitations, billing                  | `https://docs.fastly.com/products/fastly-ddos-protection`                                                 |
-| Enabling/disabling, protection modes, UI walkthrough | `https://www.fastly.com/documentation/guides/security/ddos-protection/about-ddos-protection`              |
-| Dashboard, events page, rule management controls     | `https://www.fastly.com/documentation/guides/security/ddos-protection/about-the-ddos-protection-controls` |
-| API endpoints, request/response schemas              | `https://www.fastly.com/documentation/reference/api/products/ddos_protection`                             |
+| Source                                               | URL                                                                                                        |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Prerequisites, limitations, billing                  | `https://docs.fastly.com/products/fastly-ddos-protection`                                                  |
+| Enabling/disabling, protection modes, UI walkthrough | `https://www.fastly.com/documentation/guides/security/ddos-protection/about-ddos-protection/`              |
+| Dashboard, events page, rule management controls     | `https://www.fastly.com/documentation/guides/security/ddos-protection/about-the-ddos-protection-controls/` |
+| API endpoints, request/response schemas              | `https://www.fastly.com/documentation/reference/api/products/ddos_protection/`                             |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

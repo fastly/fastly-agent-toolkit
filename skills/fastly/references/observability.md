@@ -1,6 +1,6 @@
 # Fastly Observability
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/observability
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/observability/
 
 Traffic numbers themselves (historical stats, real-time, Origin and Domain Inspector) belong to
 the `fastly-stats` skill, which owns those endpoints, their parameters and their unit conventions.
@@ -82,10 +82,10 @@ Narrow with `domain` (plus `domain_exact_match=true`) and `pops=IAD,DFW`; `limit
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                             | URL                                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------ |
-| Observability guides               | `https://www.fastly.com/documentation/guides/observability`                          |
-| Alert configuration and management | `https://www.fastly.com/documentation/guides/observability/alerts`                   |
-| Observability dashboards setup     | `https://www.fastly.com/documentation/guides/observability/observability-dashboards` |
+| Source                             | URL                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Observability guides               | `https://www.fastly.com/documentation/guides/observability/`                          |
+| Alert configuration and management | `https://www.fastly.com/documentation/guides/observability/alerts/`                   |
+| Observability dashboards setup     | `https://www.fastly.com/documentation/guides/observability/observability-dashboards/` |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.
