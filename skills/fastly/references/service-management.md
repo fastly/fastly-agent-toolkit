@@ -1,6 +1,6 @@
 # Fastly Service Management
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/services
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/services/
 
 ## Key Concepts
 
@@ -148,13 +148,13 @@ Response fields: `from`, `to`, `format`, `diff`. Returns the full config if vers
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                     | URL                                                                                         |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Services API reference                     | `https://www.fastly.com/documentation/reference/api/services/service`                       |
-| Versions API reference                     | `https://www.fastly.com/documentation/reference/api/services/version`                       |
-| Service authorizations reference           | `https://www.fastly.com/documentation/reference/api/account/service-authorization`          |
-| Concepts -- services                       | `https://www.fastly.com/documentation/guides/concepts/services`                             |
-| Service setup, versions, activation guides | `https://www.fastly.com/documentation/guides/getting-started/services`                      |
-| Staging environment setup and testing      | `https://www.fastly.com/documentation/guides/getting-started/services/working-with-staging` |
+| Source                                     | URL                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Services API reference                     | `https://www.fastly.com/documentation/reference/api/services/service/`                       |
+| Versions API reference                     | `https://www.fastly.com/documentation/reference/api/services/version/`                       |
+| Service authorizations reference           | `https://www.fastly.com/documentation/reference/api/account/service-authorization/`          |
+| Concepts -- services                       | `https://www.fastly.com/documentation/guides/concepts/services/`                             |
+| Service setup, versions, activation guides | `https://www.fastly.com/documentation/guides/getting-started/services/`                      |
+| Staging environment setup and testing      | `https://www.fastly.com/documentation/guides/getting-started/services/working-with-staging/` |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

@@ -1,6 +1,6 @@
 # Fastly Domains & Networking
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/services/domain
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/services/domain/
 
 ## Key Concepts
 
@@ -225,13 +225,13 @@ Relationships: `dns_records`, `service`, `default_certificate`, `default_ecdsa_c
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                          | URL                                                                                        |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Routing traffic to Fastly concept               | `https://www.fastly.com/documentation/guides/concepts/routing-traffic-to-fastly`           |
-| Domain management guide                         | `https://www.fastly.com/documentation/guides/getting-started/domains/about-domains`        |
-| Domain API reference                            | `https://www.fastly.com/documentation/reference/api/services/domain`                       |
-| Domain ownerships API reference                 | `https://www.fastly.com/documentation/reference/api/services/domain-ownerships`            |
-| Domain setup, DNS records, domain management UI | `https://www.fastly.com/documentation/guides/getting-started/domains/working-with-domains` |
-| Fastly DNS (secondary zones)                    | `https://www.fastly.com/documentation/guides/platform/fastly-dns`                          |
+| Source                                          | URL                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Routing traffic to Fastly concept               | `https://www.fastly.com/documentation/guides/concepts/routing-traffic-to-fastly/`           |
+| Domain management guide                         | `https://www.fastly.com/documentation/guides/getting-started/domains/about-domains/`        |
+| Domain API reference                            | `https://www.fastly.com/documentation/reference/api/services/domain/`                       |
+| Domain ownerships API reference                 | `https://www.fastly.com/documentation/reference/api/services/domain-ownerships/`            |
+| Domain setup, DNS records, domain management UI | `https://www.fastly.com/documentation/guides/getting-started/domains/working-with-domains/` |
+| Fastly DNS (secondary zones)                    | `https://www.fastly.com/documentation/guides/platform/fastly-dns/`                          |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

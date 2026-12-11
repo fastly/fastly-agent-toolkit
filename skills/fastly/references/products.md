@@ -1,6 +1,6 @@
 # Fastly Product Enablement
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/products
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/products/
 
 ## Key Concepts
 
@@ -111,9 +111,9 @@ curl -X PATCH -H "Fastly-Key: $FASTLY_API_TOKEN" \
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                | URL                                                           |
-| ------------------------------------- | ------------------------------------------------------------- |
-| Products API reference (all products) | `https://www.fastly.com/documentation/reference/api/products` |
-| Products overview                     | `https://docs.fastly.com/products`                            |
+| Source                                | URL                                                            |
+| ------------------------------------- | -------------------------------------------------------------- |
+| Products API reference (all products) | `https://www.fastly.com/documentation/reference/api/products/` |
+| Products overview                     | `https://docs.fastly.com/products`                             |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

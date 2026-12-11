@@ -1,6 +1,6 @@
 # Fastly Load Balancing
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/load-balancing
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/load-balancing/
 
 ## Key Concepts
 
@@ -161,18 +161,18 @@ fastly service healthcheck create --service-id "$SERVICE_ID" --version "$VERSION
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                          | URL                                                                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Backends API reference                          | `https://www.fastly.com/documentation/reference/api/services/backend`                          |
-| Director backend mapping API reference          | `https://www.fastly.com/documentation/reference/api/load-balancing/directors/backend`          |
-| Directors API reference                         | `https://www.fastly.com/documentation/reference/api/load-balancing/directors/director`         |
-| Pools API reference                             | `https://www.fastly.com/documentation/reference/api/load-balancing/pools/pool`                 |
-| Health checks API reference                     | `https://www.fastly.com/documentation/reference/api/services/healthcheck`                      |
-| Load balancing concepts                         | `https://www.fastly.com/documentation/guides/concepts/load-balancing`                          |
-| Health check concepts                           | `https://www.fastly.com/documentation/guides/concepts/healthcheck`                             |
-| Failover concepts                               | `https://www.fastly.com/documentation/guides/concepts/failover`                                |
-| Shielding concepts, double-execution, debugging | `https://www.fastly.com/documentation/guides/concepts/shielding`                               |
-| Shielding setup via web interface               | `https://www.fastly.com/documentation/guides/getting-started/hosts/shielding`                  |
-| Health check setup via web interface            | `https://www.fastly.com/documentation/guides/getting-started/hosts/working-with-health-checks` |
+| Source                                          | URL                                                                                             |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Backends API reference                          | `https://www.fastly.com/documentation/reference/api/services/backend/`                          |
+| Director backend mapping API reference          | `https://www.fastly.com/documentation/reference/api/load-balancing/directors/backend/`          |
+| Directors API reference                         | `https://www.fastly.com/documentation/reference/api/load-balancing/directors/director/`         |
+| Pools API reference                             | `https://www.fastly.com/documentation/reference/api/load-balancing/pools/pool/`                 |
+| Health checks API reference                     | `https://www.fastly.com/documentation/reference/api/services/healthcheck/`                      |
+| Load balancing concepts                         | `https://www.fastly.com/documentation/guides/concepts/load-balancing/`                          |
+| Health check concepts                           | `https://www.fastly.com/documentation/guides/concepts/healthcheck/`                             |
+| Failover concepts                               | `https://www.fastly.com/documentation/guides/concepts/failover/`                                |
+| Shielding concepts, double-execution, debugging | `https://www.fastly.com/documentation/guides/concepts/shielding/`                               |
+| Shielding setup via web interface               | `https://www.fastly.com/documentation/guides/getting-started/hosts/shielding/`                  |
+| Health check setup via web interface            | `https://www.fastly.com/documentation/guides/getting-started/hosts/working-with-health-checks/` |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

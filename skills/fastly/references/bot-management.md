@@ -1,6 +1,6 @@
 # Fastly Bot Management
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/products/bot_management
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/products/bot_management/
 
 ## How It Works
 
@@ -89,13 +89,13 @@ Values missing from `--help`: workspace `--protection-mode off|log|block`; categ
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                           | URL                                                                                                         |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Product overview, prerequisites, billing         | `https://docs.fastly.com/products/bot-management`                                                           |
-| Setup guides, configuration, challenge tuning    | `https://www.fastly.com/documentation/guides/security/bot-management`                                       |
-| API endpoints, request/response schemas          | `https://www.fastly.com/documentation/reference/api/products/bot_management`                                |
-| ContentGuard (pre-cache) setup and usage         | `https://www.fastly.com/documentation/guides/security/bot-management/about-contentguard`                    |
-| Client challenge types, embedding, configuration | `https://www.fastly.com/documentation/guides/security/bot-management/client-challenges`                     |
-| Advanced client-side detection setup             | `https://www.fastly.com/documentation/guides/security/bot-management/using-advanced-client-side-detections` |
+| Source                                           | URL                                                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Product overview, prerequisites, billing         | `https://docs.fastly.com/products/bot-management`                                                            |
+| Setup guides, configuration, challenge tuning    | `https://www.fastly.com/documentation/guides/security/bot-management/`                                       |
+| API endpoints, request/response schemas          | `https://www.fastly.com/documentation/reference/api/products/bot_management/`                                |
+| ContentGuard (pre-cache) setup and usage         | `https://www.fastly.com/documentation/guides/security/bot-management/contentguard/about-contentguard/`       |
+| Client challenge types, embedding, configuration | `https://www.fastly.com/documentation/guides/security/client-challenges/`                                    |
+| Advanced client-side detection setup             | `https://www.fastly.com/documentation/guides/security/bot-management/using-advanced-client-side-detections/` |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

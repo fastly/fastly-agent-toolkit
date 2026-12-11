@@ -1,6 +1,6 @@
 # Fastly VCL Services
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/vcl-services
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/vcl-services/
 
 ## Key Concepts
 
@@ -156,17 +156,17 @@ Redirect apex domains to their WWW subdomain. Status codes: 301, 302, 307, 308.
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                          | URL                                                                                                                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| About VCL snippets guide                        | `https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/vcl-snippets/about-vcl-snippets` |
-| Using VCL snippets guide                        | `https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/vcl-snippets/using-vcl-snippets` |
-| Edge dictionaries guide                         | `https://www.fastly.com/documentation/guides/full-site-delivery/dictionaries/working-with-dictionaries`                                                         |
-| VCL reference                                   | `https://www.fastly.com/documentation/reference/vcl`                                                                                           |
-| Cache freshness concept                         | `https://www.fastly.com/documentation/guides/concepts/cache/cache-freshness`                                                                   |
-| Stale content concept                           | `https://www.fastly.com/documentation/guides/concepts/cache/stale`                                                                             |
-| Compression concept                             | `https://www.fastly.com/documentation/guides/concepts/compression`                                                                             |
-| Request collapsing, waiting lists, hit-for-pass | `https://www.fastly.com/documentation/guides/concepts/cache/request-collapsing`                                                                |
-| Conditions guide                                | `https://www.fastly.com/documentation/guides/full-site-delivery/conditions`                                                                    |
-| Caching best practices, TTL tuning              | `https://www.fastly.com/documentation/guides/full-site-delivery/caching`                                                                       |
+| Source                                          | URL                                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| About VCL snippets guide                        | `https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/vcl-snippets/about-vcl-snippets/` |
+| Using VCL snippets guide                        | `https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/vcl-snippets/using-vcl-snippets/` |
+| Edge dictionaries guide                         | `https://www.fastly.com/documentation/guides/full-site-delivery/dictionaries/working-with-dictionaries/`     |
+| VCL reference                                   | `https://www.fastly.com/documentation/reference/vcl/`                                                        |
+| Cache freshness concept                         | `https://www.fastly.com/documentation/guides/concepts/cache/cache-freshness/`                                |
+| Stale content concept                           | `https://www.fastly.com/documentation/guides/concepts/cache/stale/`                                          |
+| Compression concept                             | `https://www.fastly.com/documentation/guides/concepts/compression/`                                          |
+| Request collapsing, waiting lists, hit-for-pass | `https://www.fastly.com/documentation/guides/concepts/cache/request-collapsing/`                             |
+| Conditions guide                                | `https://www.fastly.com/documentation/guides/full-site-delivery/conditions/`                                 |
+| Caching best practices, TTL tuning              | `https://www.fastly.com/documentation/guides/full-site-delivery/caching/`                                    |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

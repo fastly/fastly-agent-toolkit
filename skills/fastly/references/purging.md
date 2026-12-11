@@ -1,6 +1,6 @@
 # Fastly Cache Purging
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/purging
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/purging/
 
 ## Key Concepts
 
@@ -97,14 +97,14 @@ Returns per-POP hash, request/response details, response time, server, and POP i
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                            | URL                                                                                                  |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Purging concepts, best practices, limitations     | `https://www.fastly.com/documentation/guides/concepts/cache/purging`                                 |
-| Working with surrogate keys                       | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/working-with-surrogate-keys` |
-| Purging guides and tutorials                      | `https://www.fastly.com/documentation/guides/full-site-delivery/purging`                             |
-| API endpoints, request/response schemas           | `https://www.fastly.com/documentation/reference/api/purging`                                         |
-| Soft purge guide, stale-while-revalidate behavior | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/soft-purges`                 |
-| Purging a single URL via UI, API, CLI             | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/purging-a-url`               |
-| Purge-all guide, timing, caveats                  | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/purging-all-content`         |
+| Source                                            | URL                                                                                                    |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Purging concepts, best practices, limitations     | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/getting-started-with-purging/` |
+| Working with surrogate keys                       | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/working-with-surrogate-keys/`  |
+| Purging guides and tutorials                      | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/`                              |
+| API endpoints, request/response schemas           | `https://www.fastly.com/documentation/reference/api/purging/`                                          |
+| Soft purge guide, stale-while-revalidate behavior | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/soft-purges/`                  |
+| Purging a single URL via UI, API, CLI             | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/purging-a-url/`                |
+| Purge-all guide, timing, caveats                  | `https://www.fastly.com/documentation/guides/full-site-delivery/purging/purging-all-content/`          |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.

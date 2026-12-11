@@ -474,7 +474,7 @@ Note: The simulator has limitations:
 - Cache is in-memory only, not persistent
 - WAF and ESI don't work
 
-See [Falco simulator documentation](https://github.com/ysugimoto/falco/blob/develop/docs/simulator.md) for full details.
+See [Falco simulator documentation](https://github.com/ysugimoto/falco/blob/main/docs/simulator.md) for full details.
 
 ## Workflow
 

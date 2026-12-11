@@ -1,6 +1,6 @@
 # Fastly API Security
 
-Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/security
+Base: `https://api.fastly.com` | Auth: `Fastly-Key: $FASTLY_API_TOKEN` | Docs: https://www.fastly.com/documentation/reference/api/api-security/
 
 ## Key Concepts
 
@@ -44,9 +44,9 @@ Operations have fields: `id`, `method`, `domain`, `path`, `description`, `tag_id
 
 URLs below serve Markdown (use the `Accept: text/markdown` header).
 
-| Source                                    | URL                                                                 |
-| ----------------------------------------- | ------------------------------------------------------------------- |
-| API Security reference                    | `https://www.fastly.com/documentation/reference/api/security`       |
-| API Discovery setup, inventory management | `https://www.fastly.com/documentation/guides/security/api-security` |
+| Source                                    | URL                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| API Security reference                    | `https://www.fastly.com/documentation/reference/api/api-security/`   |
+| API Discovery setup, inventory management | `https://www.fastly.com/documentation/guides/security/api-security/` |
 
 For general Fastly platform guidance, documentation source index, and other specialized skills, see the `fastly` skill.
